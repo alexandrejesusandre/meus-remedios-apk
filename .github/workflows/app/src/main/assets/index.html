@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiane Duarte - Meus Remédios</title>
+<style>
+  :root{--rosa:#b03060;--rosa2:#872248;--suave:#f2dfe7;--fundo:#faf3f6;--borda:#e6cdd7;--txt:#1f171b;--sub:#634d57;--verde:#1b7f4b;--vfundo:#e7f6ee;--verm:#b42318;--vermf:#fdeceb}
+  *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{margin:0;background:var(--fundo);color:var(--txt);padding-bottom:28px}
+  header{background:var(--rosa);color:#fff;padding:16px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.92}
+  main{max-width:680px;margin:12px auto;padding:0 12px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:14px;margin-bottom:12px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{display:block;font-size:13px;font-weight:bold;color:var(--sub);margin-bottom:4px}
+  input{width:100%;padding:11px;border:1px solid var(--borda);border-radius:8px;font-size:16px;color:var(--txt);background:#fff}
+  .c{margin-bottom:10px}
+  .ac{display:flex;gap:8px}
+  button{border:none;border-radius:8px;padding:12px 14px;font-size:15px;font-weight:bold;cursor:pointer}
+  .bp{background:var(--rosa);color:#fff;flex:2}
+  .bs{background:var(--suave);color:var(--rosa2);flex:1}
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .kpi{background:#fff;border:1px solid var(--borda);border-top:3px solid var(--rosa);border-radius:8px;padding:10px 6px;text-align:center}
+  .kpi small{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+  .kpi strong{font-size:18px}
+  .ok strong{color:var(--verde)}
+  .pd strong{color:var(--rosa2)}
+  .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .topo h2{margin:0;font-size:16px;color:var(--rosa2)}
+  .pill{font-size:12px;font-weight:bold;color:var(--rosa2);background:var(--suave);padding:5px 9px;border-radius:20px}
+  .item{border:1px solid var(--borda);border-left:5px solid var(--rosa);border-radius:8px;padding:12px;margin-bottom:10px;background:#fff}
+  .item.feito{border-color:#b7e2cb;border-left-color:var(--verde);background:var(--vfundo)}
+  .itopo{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .nrem{font-size:17px;font-weight:bold;word-break:break-word}
+  .hb{font-size:16px;font-weight:bold;color:#fff;background:var(--rosa);padding:3px 9px;border-radius:6px;white-space:nowrap}
+  .feito .hb{background:var(--verde)}
+  .meta{font-size:13px;color:var(--sub);margin:6px 0;line-height:1.4}
+  .st{font-size:13px;font-weight:bold;margin:6px 0 9px;color:var(--rosa2)}
+  .feito .st{color:var(--verde)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .bm{padding:9px 8px;font-size:13px;border-radius:7px}
+  .bt{background:var(--rosa);color:#fff;grid-column:span 2}
+  .feito .bt{background:#fff;color:var(--verde);border:1px solid var(--verde)}
+  .be{background:#eef1f5;color:var(--txt)}
+  .bd{background:var(--vermf);color:var(--verm)}
+  .vz{text-align:center;color:var(--sub);font-size:14px;padding:16px 8px}
+  .bk{display:flex;gap:8px}
+  .bk button{flex:1;background:var(--suave);color:var(--rosa2);font-size:13px;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thiane Duarte - Meus Remédios</h1>
+  <p>Controle diário de horários - Por Alex@ndre</p>
+</header>
+<main>
+  <section class="card">
+    <div class="c"><label for="nome">Nome do medicamento</label><input id="nome" placeholder="Ex.: Conforme receita ou embalagem"></div>
+    <div class="g2">
+      <div class="c"><label for="dose">Dose / orientação</label><input id="dose" placeholder="Ex.: 1 comprimido"></div>
+      <div class="c"><label for="hora">Horário</label><input type="time" id="hora"></div>
+    </div>
+    <div class="g2">
+      <div class="c"><label for="dias">Quantidade de dias (opcional)</label><input type="number" id="dias" min="1" step="1" inputmode="numeric" placeholder="Em branco = contínuo"></div>
+      <div class="c"><label for="inicio">Data de início</label><input type="date" id="inicio"></div>
+    </div>
+    <div class="c"><label for="obs">Observação (opcional)</label><input id="obs" placeholder="Ex.: Antes do café da manhã"></div>
+    <div class="ac">
+      <button type="button" class="bp" id="btnSalvar" onclick="salvar()">Salvar remédio</button>
+      <button type="button" class="bs" onclick="limpar()">Limpar</button>
+    </div>
+  </section>
+  <section class="res">
+    <div class="kpi"><small>Hoje</small><strong id="kpiT">0</strong></div>
+    <div class="kpi ok"><small>Tomados</small><strong id="kpiO">0</strong></div>
+    <div class="kpi pd"><small>Faltam</small><strong id="kpiF">0</strong></div>
+  </section>
+  <section class="card">
+    <div class="topo"><h2>Horários de hoje</h2><span class="pill" id="pill"></span></div>
+    <div id="lista"></div>
+  </section>
+  <section class="card">
+    <div class="bk">
+      <button type="button" onclick="expBk()">Exportar backup (.json)</button>
+      <button type="button" onclick="$('arq').click()">Importar backup (.json)</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="impBk(this)">
+    </div>
+  </section>
+</main>
+<script>
+  var KR='thiane_meus_remedios_v1',KH='thiane_meus_remedios_hist_v1',editId=null;
+  var remedios=ler(KR,[]),registros=ler(KH,{});
+  function $(i){return document.getElementById(i)}
+  function ler(k,p){try{var r=localStorage.getItem(k);return r?JSON.parse(r):p}catch(e){return p}}
+  function gravar(){try{localStorage.setItem(KR,JSON.stringify(remedios));localStorage.setItem(KH,JSON.stringify(registros))}catch(e){}}
+  function hoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function agora(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  function br(s){var p=String(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
+  function somaD(s,n){var p=String(s||hoje()).split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function difD(a,b){var x=String(a).split('-'),y=String(b).split('-');return Math.round((new Date(+y[0],+y[1]-1,+y[2])-new Date(+x[0],+x[1]-1,+x[2]))/86400000)}
+  function limpar(){$('nome').value='';$('dose').value='';$('hora').value='';$('dias').value='';$('inicio').value=hoje();$('obs').value='';editId=null;$('btnSalvar').textContent='Salvar remédio'}
+
+  function agendarNativo(item) {
+    if (window.Android && typeof window.Android.agendar === 'function') {
+      var tit = item.nome + (item.dose ? ' - ' + item.dose : '');
+      var desc = item.obs || 'Hora do medicamento';
+      window.Android.agendar(String(item.id), String(item.hora), String(item.inicio || hoje()), item.dias ? Number(item.dias) : 0, tit, desc);
+    }
+  }
+  function cancelarNativo(id) {
+    if (window.Android && typeof window.Android.cancelar === 'function') {
+      window.Android.cancelar(String(id));
+    }
+  }
+  function salvar(){
+    var nm=$('nome').value.trim(),ds=$('dose').value.trim(),hr=$('hora').value.trim(),dt=$('dias').value.trim(),ini=$('inicio').value.trim()||hoje(),ob=$('obs').value.trim(),dias=null;
+    if(!nm||!hr){alert('Preencha o nome do medicamento e o horário.');return}
+    if(dt!==''){var n=parseInt(dt,10);if(!isFinite(n)||n<1){alert('Informe um número inteiro a partir de 1 ou deixe em branco.');return}dias=n}
+    if(editId){var a=remedios.find(function(x){return x.id===editId});if(a){a.nome=nm;a.dose=ds;a.hora=hr;a.dias=dias;a.inicio=ini;a.obs=ob;agendarNativo(a)}}
+    else{var novo={id:String(Date.now())+Math.random().toString(16).slice(2,6),nome:nm,dose:ds,hora:hr,dias:dias,inicio:ini,obs:ob};remedios.push(novo);agendarNativo(novo)}
+    gravar();limpar();render()
+  }
+  function render(){
+    var h=hoje();$('pill').textContent=br(h);
+    var mh=registros[h]||{},ord=remedios.slice().sort(function(a,b){return a.hora.localeCompare(b.hora)||a.nome.localeCompare(b.nome)}),tom=0;
+    ord.forEach(function(x){if(mh[x.id])tom++});
+    $('kpiT').textContent=ord.length;$('kpiO').textContent=tom;$('kpiF').textContent=ord.length-tom;
+    var el=$('lista');el.innerHTML='';
+    if(!ord.length){el.innerHTML='<div class="vz">Nenhum remédio cadastrado ainda.</div>';return}
+    ord.forEach(function(x){
+      var ht=mh[x.id]||'',ok=Boolean(ht),card=document.createElement('div');
+      card.className='item'+(ok?' feito':'');
+      var pm=[];if(x.dose)pm.push('Dose: '+x.dose);if(x.obs)pm.push(x.obs);
+      if(x.dias){var ini=x.inicio||h,fim=somaD(ini,x.dias-1),da=difD(ini,h)+1;pm.push(da<1?'Tratamento de '+x.dias+' dia(s) (inicia em '+br(ini)+')':da<=x.dias?'Dia '+da+' de '+x.dias+' (até '+br(fim)+')':'Período de '+x.dias+' dia(s) encerrado em '+br(fim))}
+      else pm.push('Uso contínuo');
+      var bt=document.createElement('button');bt.type='button';bt.className='bm bt';bt.textContent=ok?'Desfazer marcação de hoje':'Marcar tomado agora';
+      bt.onclick=function(){if(!registros[h])registros[h]={};if(registros[h][x.id])delete registros[h][x.id];else registros[h][x.id]=agora();gravar();render()};
+      var be=document.createElement('button');be.type='button';be.className='bm be';be.textContent='Editar';
+      be.onclick=function(){editId=x.id;$('nome').value=x.nome;$('dose').value=x.dose||'';$('hora').value=x.hora;$('dias').value=x.dias||'';$('inicio').value=x.inicio||h;$('obs').value=x.obs||'';$('btnSalvar').textContent='Atualizar remédio';window.scrollTo({top:0,behavior:'smooth'})};
+      var bd=document.createElement('button');bd.type='button';bd.className='bm bd';bd.textContent='Excluir';
+      bd.onclick=function(){if(!confirm('Excluir '+x.nome+'?'))return;cancelarNativo(x.id);remedios=remedios.filter(function(i){return i.id!==x.id});gravar();render()};
+      var tp=document.createElement('div');tp.className='itopo';
+      var sn=document.createElement('span');sn.className='nrem';sn.textContent=x.nome;
+      var sh=document.createElement('span');sh.className='hb';sh.textContent=x.hora;tp.append(sn,sh);
+      var mt=document.createElement('div');mt.className='meta';mt.textContent=pm.join(' | ');
+      var st=document.createElement('div');st.className='st';st.textContent=ok?'Tomado hoje às '+ht:'Ainda não marcado hoje';
+      var bs=document.createElement('div');bs.className='btns';bs.append(bt,be,bd);
+      card.append(tp,mt,st,bs);el.appendChild(card)
+    })
+  }
+  function expBk(){var b=new Blob([JSON.stringify({remedios:remedios,registros:registros},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='meus_remedios_backup_'+hoje()+'.json';a.click();URL.revokeObjectURL(u)}
+  function impBk(i){var f=i.files[0];if(!f)return;f.text().then(function(t){try{var l=JSON.parse(t);if(!l||!Array.isArray(l.remedios))throw 0;remedios=l.remedios;if(l.registros&&typeof l.registros==='object')registros=l.registros;gravar();render();alert('Backup importado com sucesso.')}catch(e){alert('Não foi possível ler o arquivo de backup.')}i.value=''})}
+  $('inicio').value=hoje();render();
+</script>
+</body>
+</html>
